@@ -27,28 +27,37 @@ public class Waiter implements Runnable {
                 Thread.sleep(rnd.nextLong(3000, 8000)); // client making an order
                 Order order = createOrder();
 
-                LOG.info("[Официант-{}] Принял заказ #{}: {}", waiterId, order.id(), order.dish());
-
                 BlockingQueue<Order> orders = restaurant.getOrders().computeIfAbsent(waiterId, k -> new LinkedBlockingQueue<>());
 
                 restaurant.getKitchenQueue().put(order);
-                LOG.info("[Официант-{}] Отправил заказ #{} на кухню (в очереди: {})",
+                LOG.info("[Waiter-{}] Sent order #{} to kitchen (в очереди: {})",
                         waiterId, order.id(), restaurant.getKitchenQueue().size());
 
                 Order ready = orders.take();
-                LOG.info("[Официант-{}] Отнёс заказ #{} ({}) клиенту",
+                LOG.info("[Waiter-{}] Serve order #{} ({}) to the client",
                         waiterId, ready.id(), ready.dish());
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                LOG.info("[Официант-{}] Ушёл домой", waiterId);
+                LOG.info("[Waiter-{}] Went home.", waiterId);
             }
         }
     }
 
     private Order createOrder() {
+        Dish[] dishes = Dish.values();
+        Dish chosen;
+
+        // randomly choose available dishes that can be cooked before
+        do {
+            chosen = dishes[rnd.nextInt(dishes.length)];
+        } while (!restaurant.canCookInTime(chosen.getCookTime()));
+
         String orderId = UUID.randomUUID().toString();
-        Dish dish = Dish.values()[rnd.nextInt(Dish.values().length)];
-        return new Order(orderId, dish.name(), dish.getCookTime(), waiterId);
+
+        LOG.info("[Официант-{}] Принял заказ #{}: {} ({} сек)",
+                waiterId, orderId, chosen, chosen.getCookTime());
+
+        return new Order(orderId, chosen.name(), chosen.getCookTime(), waiterId);
     }
 }
