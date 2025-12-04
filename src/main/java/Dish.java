@@ -14,4 +14,11 @@ enum Dish {
     public int getCookTime() {
         return cookTime;
     }
+
+    public static int getMaxCookTime() {
+        return java.util.Arrays.stream(values())
+                .mapToInt(Dish::getCookTime)
+                .max()
+                .orElse(10);
+    }
 }

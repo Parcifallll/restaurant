@@ -20,19 +20,19 @@ public class Chef implements Runnable {
             try {
                 Order order = restaurant.getKitchenQueue().take();
 
-                LOG.info("[Повар-{}] Готовит #{}: {} ({} сек)",
+                LOG.info("[Chef-{}] Cooking #{}: {} ({} sec)",
                         chefId, order.id(), order.dish(), order.cookTime());
 
                 Thread.sleep(order.cookTime() * 1000L);
 
-                LOG.info("[Повар-{}] Закончил #{}",
+                LOG.info("[Chef-{}] Finished #{}",
                         chefId, order.id());
 
                 restaurant.getOrders().get(order.waiterId()).put(order);
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                LOG.info("[Повар-{}] Ушёл домой", chefId);
+                LOG.info("[Chef-{}] went home", chefId);
             }
         }
     }

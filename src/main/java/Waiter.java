@@ -55,7 +55,7 @@ public class Waiter implements Runnable {
 
         String orderId = UUID.randomUUID().toString();
 
-        LOG.info("[Официант-{}] Принял заказ #{}: {} ({} сек)",
+        LOG.info("[Waiter-{}] Took order #{}: {} ({} sec)",
                 waiterId, orderId, chosen, chosen.getCookTime());
 
         return new Order(orderId, chosen.name(), chosen.getCookTime(), waiterId);
