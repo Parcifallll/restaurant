@@ -23,7 +23,7 @@ public class Console {
                 " — " + Dish.getMaxCookTime() + " seconds");
 
         int waiters = readInt("Number of waiters", 1, 20);
-        int chefs = readInt("Number of chefs", 1, 10);
+        int chefs = readInt("Number of chefs", 1, 20);
         int timeSeconds = readInt(
                 "Operating time (minimum " + Dish.getMaxCookTime() + " seconds)",
                 Dish.getMaxCookTime(), 3600);
